@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<title>KP Astrology</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   KP ASTROLOGY · Academic Theme
+   Palette: Midnight Navy + Antique Gold + Parchment Cream
+   ============================================================ */
+:root{
+  --bg:        #0a0e1a;
+  --bg-2:      #0f1524;
+  --surface:   rgba(23, 32, 54, 0.55);
+  --surface-2: rgba(30, 42, 68, 0.65);
+  --surface-3: rgba(14, 20, 34, 0.8);
+  --border:        rgba(201, 169, 97, 0.20);
+  --border-strong: rgba(201, 169, 97, 0.45);
+  --border-soft:   rgba(255, 255, 255, 0.06);
+  --gold:       #c9a961;
+  --gold-hi:    #e6cf8b;
+  --gold-lo:    rgba(201, 169, 97, 0.10);
+  --blue:       #7a9cc6;
+  --blue-lo:    rgba(122, 156, 198, 0.14);
+  --text:       #e8e0d0;
+  --text-2:     #c8bea8;
+  --muted:      #8791a8;
+  --dim:        #5f6880;
+  --red:        #e08585;
+  --green:      #86c98f;
+  --radius:     12px;
+  --radius-sm:  8px;
+  --radius-xs:  6px;
+  --shadow:     0 4px 20px rgba(0,0,0,0.35);
+  --font-serif: 'Noto Serif Myanmar', 'Times New Roman', serif;
+  --font-sans:  'Noto Sans Myanmar', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Courier New', monospace;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+
+html,body{ height:100%; }
+
+body{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,169,97,0.05), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(122,156,198,0.05), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 16px 12px 40px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   LOCK SCREEN
+   ============================================================ */
+#lock-screen{
+  position: fixed; inset: 0; z-index: 9999;
+  background:
+    radial-gradient(ellipse at 50% 30%, #141c30 0%, #070a14 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px; overflow-y: auto;
+}
+#lock-screen h1{
+  font-family: var(--font-serif);
+  color: var(--gold);
+  font-size: 22px;
+  letter-spacing: 6px;
+  text-align: center;
+  font-weight: 600;
+}
+.lock-ornament{
+  font-size: 1.8rem;
+  color: var(--gold);
+  letter-spacing: 12px;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+.lock-divider{
+  height: 1px; width: 220px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 14px 0 28px;
+}
+.lock-card{
+  background: rgba(20, 28, 46, 0.7);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+  text-align: center;
+  margin-bottom: 22px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.lock-card .lc-title{
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+#lock-code-boxes{
+  display: flex; justify-content: center;
+  gap: 8px; margin-bottom: 16px;
+}
+.lock-box{
+  border: 1.5px solid var(--gold);
+  width: 44px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 24px; font-weight: 700;
+  border-radius: var(--radius-sm);
+  background: rgba(0,0,0,0.35);
+  color: var(--gold);
+}
+.lock-hint{
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.lock-hint b{ color: var(--gold-hi); font-weight: 500; }
+#lock-pw-input{
+  width: 100%; max-width: 340px;
+  background: rgba(0,0,0,0.35);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  color: var(--gold-hi);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  outline: none;
+  margin-bottom: 20px;
+  transition: border-color .2s, box-shadow .2s;
+}
+#lock-pw-input:focus{
+  border-color: var(--gold-hi);
+  box-shadow: 0 0 0 3px rgba(201,169,97,0.15);
+}
+.btn-gold{
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px 46px;
+  color: #0a0e1a;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(201,169,97,0.25);
+  transition: transform .15s, box-shadow .2s;
+}
+.btn-gold:active{
+  transform: scale(0.97);
+  box-shadow: 0 2px 6px rgba(201,169,97,0.2);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header{
+  text-align: center;
+  padding: 20px 0 18px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.header::after{
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+.header .h-eyebrow{
+  font-family: var(--font-serif);
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+.header h1{
+  font-family: var(--font-serif);
+  font-size: 24px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hi) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+.header .sub{
+  font-size: 10.5px;
+  color: var(--blue);
+  margin-top: 6px;
+  letter-spacing: 2px;
+  font-family: var(--font-serif);
+}
+
+/* ============================================================
+   MODE TABS
+   ============================================================ */
+.mode-tabs{
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 4px;
+  max-width: 700px;
+  margin: 0 auto 18px;
+}
+.mbtn{
+  flex: 1;
+  padding: 11px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--muted);
+  transition: all .2s;
+}
+.mbtn.on{
+  background: var(--gold-lo);
+  color: var(--gold-hi);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.mbtn:active{ transform: scale(0.98); }
+
+/* ============================================================
+   CARDS & FORMS
+   ============================================================ */
+.card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+.ctitle{
+  text-align: center;
+  font-family: var(--font-serif);
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.frow{
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.fg{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 90px;
+}
+label{
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+input, select{
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus{
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px rgba(201,169,97,0.10);
+}
+input::placeholder{ color: var(--dim); }
+
+.ampm{ display: flex; gap: 4px; }
+.ap{
+  flex: 1;
+  padding: 10px 4px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all .2s;
+}
+.ap.on{
+  background: var(--gold-lo);
+  border-color: var(--border-strong);
+  color: var(--gold-hi);
+}
+
+.cwrap{ position: relative; flex: 1; }
+.cdrop{
+  position: absolute;
+  top: calc(100% + 4px); left: 0; right: 0;
+  background: #111a2e;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  z-index: 99;
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  box-shadow: var(--shadow);
+}
+.ci{
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background .15s;
+}
+.ci:last-child{ border-bottom: none; }
+.ci:hover, .ci:active{ background: var(--gold-lo); }
+.cinfo{
+  font-size: 10px;
+  color: var(--green);
+  margin-top: 4px;
+  font-family: var(--font-mono);
+}
+
+.cbtn{
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(201,169,97,0.14), rgba(201,169,97,0.06));
+  color: var(--gold-hi);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.cbtn:active{
+  background: linear-gradient(180deg, rgba(201,169,97,0.24), rgba(201,169,97,0.12));
+  transform: scale(0.99);
+}
+
+.infobox{
+  background: var(--blue-lo);
+  border: 1px solid rgba(122,156,198,0.20);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 11.5px;
+  color: var(--text-2);
+  line-height: 1.85;
+  margin-bottom: 14px;
+  font-family: var(--font-serif);
+}
+.nprev{
+  margin-top: 8px;
+  padding: 9px 12px;
+  background: var(--blue-lo);
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  color: var(--blue);
+  display: none;
+  border-left: 2px solid var(--blue);
+}
+
+/* ============================================================
+   RESULT AREA
+   ============================================================ */
+.rwrap{
+  max-width: 700px;
+  margin: 0 auto;
+  display: none;
+}
+.rhdr{
+  text-align: center;
+  margin-bottom: 16px;
+  padding: 14px;
+  background: var(--gold-lo);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.rmeta{
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
+}
+.rtitle{
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+/* PAGE TABS */
+.ptabs{
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.ptab{
+  flex: 1;
+  min-width: 80px;
+  padding: 10px 6px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  transition: all .2s;
+}
+.ptab.on{
+  background: var(--gold-lo);
+  color: var(--gold-hi);
+  border-color: var(--border-strong);
+}
+
+.bbtn{
+  margin-top: 16px;
+  padding: 11px 20px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  transition: all .2s;
+}
+.bbtn:active{ background: var(--surface-2); }
+
+.stitle{
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  color: var(--gold);
+  letter-spacing: 2.5px;
+  margin: 20px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+
+/* ============================================================
+   CHART
+   ============================================================ */
+.clabel{
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.cgrid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  max-width: 340px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+}
+.cc{
+  border: 1px solid var(--border-soft);
+  background: rgba(255,255,255,0.015);
+  padding: 3px 4px;
+  overflow: hidden;
+  position: relative;
+}
+.cc.asc{
+  border-color: var(--gold);
+  background: var(--gold-lo);
+  box-shadow: inset 0 0 0 1px rgba(201,169,97,0.1);
+}
+.cctr{
+  grid-column: 2/4; grid-row: 2/4;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border-soft);
+  background: rgba(0,0,0,0.25);
+}
+.cnum{
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dim);
+}
+.cadeg{
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--gold);
+}
+.pc{
+  font-family: var(--font-mono);
+  font-size: 8px;
+  padding: 1px 3px;
+  background: var(--blue-lo);
+  border-radius: 3px;
+  color: var(--blue);
+  display: inline-block;
+  margin: 1px;
+  line-height: 1.3;
+}
+.pc.r{ color: var(--red); background: rgba(224,133,133,0.12); }
+.crow{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+th{
+  background: rgba(201,169,97,0.08);
+  color: var(--gold);
+  padding: 9px 8px;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 1px;
+  font-size: 10px;
+  border-bottom: 1px solid var(--border);
+}
+td{
+  padding: 8px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+tr:last-child td{ border-bottom: none; }
+tr:nth-child(even) td{ background: rgba(255,255,255,0.012); }
+td.pn{
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+/* ============================================================
+   DASHA ACCORDION
+   ============================================================ */
+.di{
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+.dh{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.dh:active{ background: rgba(255,255,255,0.03); }
+.dh.cur{
+  background: var(--gold-lo);
+  border-left: 2px solid var(--gold);
+}
+.dl{
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 500;
+}
+.dd{
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+  letter-spacing: 0.3px;
+}
+.dbg{
+  font-family: var(--font-sans);
+  font-size: 9px;
+  background: var(--gold-lo);
+  color: var(--gold-hi);
+  border-radius: 3px;
+  padding: 2px 6px;
+  margin-left: 6px;
+  border: 1px solid var(--border-strong);
+}
+.aw{
+  background: rgba(0,0,0,0.25);
+  border-top: 1px solid var(--border);
+}
+.ah{
+  display: grid;
+  grid-template-columns: 2fr 1.1fr 1.1fr 18px;
+  padding: 6px 14px;
+  font-family: var(--font-serif);
+  font-size: 8.5px;
+  color: var(--dim);
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border-soft);
+  background: rgba(0,0,0,0.15);
+}
+.ar{
+  display: grid;
+  grid-template-columns: 2fr 1.1fr 1.1fr 18px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-soft);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  transition: background .15s;
+}
+.ar:active{ background: rgba(255,255,255,0.02); }
+.ar.cur{
+  background: var(--gold-lo);
+  color: var(--gold-hi);
+}
+.pw{
+  background: rgba(0,0,0,0.35);
+  border-top: 1px solid var(--border-soft);
+}
+.ph{
+  display: grid;
+  grid-template-columns: 2fr 1.1fr 1.1fr;
+  padding: 5px 22px;
+  font-family: var(--font-serif);
+  font-size: 8px;
+  color: var(--dim);
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.pr{
+  display: grid;
+  grid-template-columns: 2fr 1.1fr 1.1fr;
+  padding: 7px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  font-size: 10px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+.pr.cur{
+  background: var(--blue-lo);
+  color: var(--blue);
+}
+
+/* ============================================================
+   RULING PLANETS
+   ============================================================ */
+.rpg{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.rpc{
+  background: var(--gold-lo);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px;
+  text-align: center;
+}
+.rpl{
+  font-size: 8.5px;
+  color: var(--muted);
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+.rpv{
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--gold-hi);
+  font-weight: 600;
+}
+.rpc.tr{
+  background: var(--blue-lo);
+  border-color: rgba(122,156,198,0.2);
+}
+.rpc.tr .rpv{ color: var(--blue); }
+
+/* ============================================================
+   SIGNIFICATORS TABS
+   ============================================================ */
+.stabs{
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  width: fit-content;
+  margin-bottom: 12px;
+  border: 1px solid var(--border-soft);
+}
+.stab{
+  padding: 7px 14px;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--muted);
+  transition: all .2s;
+}
+.stab.on{
+  background: var(--gold-lo);
+  color: var(--gold-hi);
+}
+
+.badge{
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  margin: 1px;
+  background: var(--blue-lo);
+  color: var(--blue);
+  border: 1px solid rgba(122,156,198,0.2);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.badge.g{
+  background: var(--gold-lo);
+  color: var(--gold-hi);
+  border-color: var(--border-strong);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 560px){
+  body{ padding: 12px 10px 30px; font-size: 13.5px; }
+  .header h1{ font-size: 20px; letter-spacing: 3px; }
+  .header .sub{ font-size: 9.5px; }
+  .crow{ grid-template-columns: 1fr; gap: 20px; }
+  .frow{ flex-direction: column; }
+  .fg{ min-width: unset; }
+  .card{ padding: 16px 14px; }
+  .cgrid{ max-width: 100%; }
+  .ptab{ min-width: 60px; font-size: 10.5px; padding: 9px 4px; }
+  .mbtn{ font-size: 11px; padding: 10px 4px; }
+  .rpg{ grid-template-columns: repeat(2, 1fr); }
+  .lock-box{ width: 38px; height: 48px; font-size: 20px; }
+  .lock-card{ padding: 20px 16px; }
+  .ah, .ar{ grid-template-columns: 1.6fr 1.1fr 1.1fr 16px; padding-left: 10px; padding-right: 10px; font-size: 10px; }
+  .ph, .pr{ padding-left: 16px; padding-right: 16px; }
+  table{ font-size: 11px; }
+  th, td{ padding: 7px 6px; }
+}
+
+@media (max-width: 360px){
+  .header h1{ font-size: 17px; }
+  .rpg{ grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rpl{ font-size: 8px; }
+  .rpv{ font-size: 13px; }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== LOCK SCREEN ============================== -->
+<div id="lock-screen">
+  <div class="lock-ornament">༄ ༅ ༄</div>
+  <h1>KP ASTROLOGY PRO</h1>
+  <div class="lock-divider"></div>
+
+  <div class="lock-card">
+    <div class="lc-title">— သင့် Random Code —</div>
+    <div id="lock-code-boxes"></div>
+    <div class="lock-hint">
+      Saya Zaw ထံ ဆက်သွယ်ပြီး<br>
+      <b>Password ထုတ်ပေးရန် တောင်းခံပါ</b>
+    </div>
+  </div>
+
+  <input type="number" id="lock-pw-input" placeholder="Password" autocomplete="off">
+  <button class="btn-gold" onclick="checkLockPassword()">✦ ဝင်ရောက်မည် ✦</button>
+</div>
+
+<!-- ============================== HEADER ============================== -->
+<div class="header">
+  <div class="h-eyebrow">✦ KRISHNAMURTI PADDHATI ✦</div>
+  <h1>KP ASTROLOGY</h1>
+  <div class="sub">ကေပီ ဇောတိဒ်ဗေဒ</div>
+</div>
+
+<!-- ============================== MODE TABS ============================== -->
+<div class="mode-tabs">
+  <button class="mbtn on" id="mNatal" onclick="switchMode('natal')">🪐 Natal Chart</button>
+  <button class="mbtn" id="mHorary" onclick="switchMode('horary')">🔮 Horary (1-249)</button>
+</div>
+
+<!-- ============================== NATAL FORM ============================== -->
+<div id="natalForm" class="card">
+  <div class="ctitle">✦ မွေးနေ့ အချက်အလက် ✦</div>
+  <div class="frow">
+    <div class="fg" style="flex:2"><label>အမည်</label><input id="nName" placeholder="အမည်ထည့်ပါ" type="text"></div>
+  </div>
+  <div class="frow">
+    <div class="fg"><label>ရက် (DD)</label><input id="nDay" type="number" placeholder="01" min="1" max="31"></div>
+    <div class="fg"><label>လ (MM)</label><input id="nMonth" type="number" placeholder="01" min="1" max="12"></div>
+    <div class="fg"><label>နှစ် (YYYY)</label><input id="nYear" type="number" placeholder="1990"></div>
+  </div>
+  <div class="frow">
+    <div class="fg"><label>နာရီ (1-12)</label><input id="nHour" type="number" placeholder="08" min="1" max="12"></div>
+    <div class="fg"><label>မိနစ်</label><input id="nMin" type="number" placeholder="30" min="0" max="59"></div>
+    <div class="fg"><label>AM / PM</label>
+      <div class="ampm">
+        <button class="ap on" id="nAM" onclick="setAP('n',false)">AM</button>
+        <button class="ap" id="nPM" onclick="setAP('n',true)">PM</button>
+      </div>
+    </div>
+  </div>
+  <div class="frow">
+    <div class="fg cwrap">
+      <label>မြို့ / နေရာ</label>
+      <input id="nCityIn" type="text" placeholder="မြို့အမည် ရိုက်ပါ..." oninput="citySearch('n',this.value)" autocomplete="off">
+      <div class="cdrop" id="nDrop"></div>
+      <div class="cinfo" id="nCityInfo"></div>
+    </div>
+  </div>
+  <button class="cbtn" onclick="doNatal()">✦ ဇာတာ တွက်ချက်မည် ✦</button>
+</div>
+
+<!-- ============================== HORARY FORM ============================== -->
+<div id="horaryForm" class="card" style="display:none">
+  <div class="ctitle">🔮 KP Horary · ပြဿနာဇာတာ</div>
+  <div class="infobox">မေးခွန်းကို စိတ်ထဲမှာ ကြံ့ကြံ့ဖန်ဖန် ထားပြီး<br>Psychic ကနေ ရလာသော number (1-249) ကို ထည့်ပါ။</div>
+  <div class="frow">
+    <div class="fg">
+      <label>Horary Number (1-249)</label>
+      <input id="hNum" type="number" placeholder="135" min="1" max="249" oninput="prevHorary(this.value)" style="font-family:var(--font-mono);font-size:18px;text-align:center;letter-spacing:4px">
+      <div class="nprev" id="hPrev"></div>
+    </div>
+  </div>
+  <div class="frow">
+    <div class="fg"><label>မေးချိန် နာရီ</label><input id="hHour" type="number" placeholder="10" min="1" max="12"></div>
+    <div class="fg"><label>မိနစ်</label><input id="hMin" type="number" placeholder="30" min="0" max="59"></div>
+    <div class="fg"><label>AM / PM</label>
+      <div class="ampm">
+        <button class="ap on" id="hAM" onclick="setAP('h',false)">AM</button>
+        <button class="ap" id="hPM" onclick="setAP('h',true)">PM</button>
+      </div>
+    </div>
+  </div>
+  <div class="frow">
+    <div class="fg cwrap">
+      <label>မြို့ / နေရာ</label>
+      <input id="hCityIn" type="text" placeholder="မြို့အမည် ရိုက်ပါ..." oninput="citySearch('h',this.value)" autocomplete="off">
+      <div class="cdrop" id="hDrop"></div>
+      <div class="cinfo" id="hCityInfo"></div>
+    </div>
+  </div>
+  <div class="frow" style="margin-top:10px">
+    <div class="fg">
+      <label>မေးခွန်း အမျိုးအစား</label>
+      <select id="hQuestion">
+        <option value="">-- မေးခွန်း ရွေးပါ --</option>
+        <optgroup label="💍 လက်ထပ်မှု / ချစ်ရေး">
+          <option value="marriage">လက်ထပ်နိုင်မည်လား</option>
+          <option value="love">ချစ်ရေးအောင်မြင်မည်လား</option>
+          <option value="reunion">ပြန်ဆုံနိုင်မည်လား</option>
+        </optgroup>
+        <optgroup label="💼 အလုပ် / စီးပွားရေး">
+          <option value="job">အလုပ်ရမည်လား</option>
+          <option value="business">စီးပွားရေး အောင်မြင်မည်လား</option>
+          <option value="promotion">ရာထူးတိုးမည်လား</option>
+          <option value="foreign_job">နိုင်ငံခြား အလုပ်ရမည်လား</option>
+        </optgroup>
+        <optgroup label="🏠 ပိုင်ဆိုင်မှု">
+          <option value="property">အိမ်/မြေ ဝယ်ယူနိုင်မည်လား</option>
+          <option value="vehicle">ယာဉ်ရမည်လား</option>
+          <option value="loan">ချေးငွေ ရမည်လား</option>
+        </optgroup>
+        <optgroup label="🏥 ကျန်းမာရေး">
+          <option value="health">ရောဂါပျောက်မည်လား</option>
+          <option value="operation">ခွဲစိတ်မှု လိုမည်လား</option>
+        </optgroup>
+        <optgroup label="📚 ပညာရေး / ခရီး">
+          <option value="exam">စာမေးပွဲ အောင်မည်လား</option>
+          <option value="abroad">နိုင်ငံခြားသွားနိုင်မည်လား</option>
+          <option value="travel">ခရီးစဉ် အောင်မြင်မည်လား</option>
+        </optgroup>
+        <optgroup label="⚖️ တရားရေး / အခြား">
+          <option value="legal">တရားမှု အနိုင်ရမည်လား</option>
+          <option value="lost">ပျောက်ဆုံးသောအရာ ပြန်ရမည်လား</option>
+          <option value="pregnancy">သားအိမ်/ကိုယ်ဝန် ရမည်လား</option>
+        </optgroup>
+        <optgroup label="💰 ငွေကြေး / ကံကိန်း">
+          <option value="money_in">ငွေဝင်ကိန်းရှိလား</option>
+          <option value="lottery">ထီပေါက်ကိန်းရှိလား</option>
+          <option value="buy_gold">ရွှေဝယ်ရမည်လား</option>
+        </optgroup>
+        <optgroup label="🌟 ဘဝကြံစည်မှု">
+          <option value="marriage_fate">အိမ်ထောင်ကျကိန်းရှိလား</option>
+          <option value="go_abroad">နိုင်ငံခြားသွားရမည်လား</option>
+          <option value="interview">အင်တာဗျူးအဆင်ပြေမည်လား</option>
+          <option value="plan_success">အကြံအစီအောင်မြင်မည်လား</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+  <button class="cbtn" onclick="doHorary()">🔮 Horary တွက်ချက်မည် ✦</button>
+</div>
+
+<!-- ============================== NATAL RESULT ============================== -->
+<div id="natalResult" class="rwrap">
+  <div class="rhdr">
+    <div class="rmeta" id="nMeta"></div>
+    <div class="rtitle">KP ASTROLOGY REPORT</div>
+  </div>
+  <div class="ptabs">
+    <button class="ptab on" onclick="showPg(1)">Page 1 · ဇာတာ</button>
+    <button class="ptab" onclick="showPg(2)">Page 2 · ဒသာ</button>
+    <button class="ptab" onclick="showPg(3)">Page 3 · Significators</button>
+  </div>
+  <div id="pg1"></div>
+  <div id="pg2" style="display:none"></div>
+  <div id="pg3" style="display:none"></div>
+  <button class="bbtn" onclick="backNatal()">← ပြန်သွားမည်</button>
+</div>
+
+<!-- ============================== HORARY RESULT ============================== -->
+<div id="horaryResult" class="rwrap">
+  <div id="hResContent"></div>
+  <button class="bbtn" onclick="backHorary()">← ပြန်သွားမည်</button>
+</div>
+
+<script>
+/* ============================================================
+   LOCK SYSTEM
+   ============================================================ */
+var finalPass = 0;
+document.addEventListener("DOMContentLoaded", function() {
+  if (localStorage.getItem("zah_kp_authorized") === "true") {
+    document.getElementById("lock-screen").style.display = "none";
+  } else {
+    generateZahCode();
+  }
+});
+
+function generateZahCode() {
+  var randomNum = Math.floor(100000 + Math.random() * 900000);
+  var numStr = randomNum.toString();
+  var f2 = parseInt(numStr.substring(0, 2));
+  var b3 = parseInt(numStr.substring(3, 6));
+  finalPass = (f2 + b3) * 9;
+  var container = document.getElementById("lock-code-boxes");
+  if (container) {
+    var htmlContent = "";
+    for(var i=0; i<6; i++) {
+      var color = (i < 3) ? "#c9a961" : "#7a9cc6";
+      htmlContent += '<div class="lock-box" style="border-color:' + color + '; color:' + color + '">' + numStr[i] + '</div>';
+    }
+    container.innerHTML = htmlContent;
+  }
+}
+
+function checkLockPassword() {
+  var uInput = document.getElementById("lock-pw-input").value;
+  if (parseInt(uInput) === finalPass) {
+    alert("Password မှန်ကန်ပါသည်။");
+    localStorage.setItem("zah_kp_authorized", "true");
+    document.getElementById("lock-screen").style.display = "none";
+  } else {
+    alert("Password မှားယွင်းနေပါသည်။ Saya Zaw ထံ ဆက်သွယ်ပါ။");
+    location.reload();
+  }
+}
+
+/* ============================================================
+   CALCULATION ENGINE — unchanged
+   ============================================================ */
+const MYANMAR_CITIES = [
+  { name: "ရန်ကုန်", lat: 16.8661, lng: 96.1951 },
+  { name: "မန္တလေး", lat: 21.9588, lng: 96.0891 },
+  { name: "နေပြည်တော်", lat: 19.7633, lng: 96.0785 },
+  { name: "ပဲခူး", lat: 17.3358, lng: 96.4805 },
+  { name: "မော်လမြိုင်", lat: 16.4913, lng: 97.6253 },
+  { name: "မော်လမြိုင်ကျွန်း", lat: 16.4500, lng: 95.3500 },
+  { name: "ပုသိမ်", lat: 16.7830, lng: 94.7347 },
+  { name: "လပွတ္တာ", lat: 16.1900, lng: 94.7700 },
+  { name: "တောင်ကြီး", lat: 20.7870, lng: 97.0399 },
+  { name: "မြစ်ကြီးနား", lat: 25.3824, lng: 97.3963 },
+  { name: "စစ်တွေ", lat: 20.1525, lng: 92.8960 },
+  { name: "ဘားအံ", lat: 16.8900, lng: 97.6328 },
+  { name: "ထားဝယ်", lat: 14.0823, lng: 98.2044 },
+  { name: "မြတ်နှိုင်း", lat: 20.4000, lng: 93.0000 },
+  { name: "ကော့သောင်း", lat: 11.9833, lng: 99.3333 },
+  { name: "ချင်းဝင်း", lat: 22.9833, lng: 97.7333 },
+  { name: "လားရှိုး", lat: 22.9330, lng: 97.7533 },
+  { name: "မူဆယ်", lat: 23.9667, lng: 97.6500 },
+  { name: "ကျောက်မဲ", lat: 23.0167, lng: 97.6000 },
+  { name: "ရှမ်းဝ", lat: 22.0000, lng: 97.0000 },
+  { name: "လင်းခေး", lat: 22.0890, lng: 97.1790 },
+  { name: "ပြင်ဦးလွင်", lat: 21.8700, lng: 96.4400 },
+  { name: "ကင်းဦး", lat: 22.4167, lng: 95.5833 },
+  { name: "စစ်ကိုင်း", lat: 22.1000, lng: 95.1300 },
+  { name: "ဆားတောင်", lat: 22.2800, lng: 95.6300 },
+  { name: "မုံရွာ", lat: 22.2190, lng: 95.1500 },
+  { name: "ကလေး", lat: 23.2167, lng: 94.0333 },
+  { name: "ဟားခါး", lat: 22.6500, lng: 93.0167 },
+  { name: "ဖလမ်း", lat: 22.4500, lng: 92.9000 },
+  { name: "သရက်", lat: 20.5300, lng: 94.7800 },
+  { name: "မကွေး", lat: 20.1500, lng: 94.9167 },
+  { name: "ပခုက္ကူ", lat: 18.8333, lng: 95.3333 },
+  { name: "ညောင်ဦး", lat: 21.2833, lng: 95.0167 },
+  { name: "ကျောက်ပန်းတောင်း", lat: 20.6000, lng: 95.6833 },
+  { name: "မိတ္ထီလာ", lat: 20.7500, lng: 95.8833 },
+  { name: "ရမည်းသင်း", lat: 21.5000, lng: 95.8000 },
+  { name: "ပဲဆိပ်", lat: 21.2167, lng: 96.4833 },
+  { name: "မော်ချီး", lat: 23.6500, lng: 97.1833 },
+  { name: "ကောလင်", lat: 21.3000, lng: 95.5667 },
+  { name: "ဆော", lat: 19.7500, lng: 97.3167 },
+  { name: "လိုင်ဇာ", lat: 27.5333, lng: 98.2500 },
+  { name: "ဆမ်းဆောက်", lat: 19.7430, lng: 97.0355 },
+  { name: "ကျိုင်းတုံ", lat: 21.3000, lng: 99.4000 },
+  { name: "တာချီလိတ်", lat: 20.1500, lng: 99.8833 },
+  { name: "ကောက်ကြိုး", lat: 19.0333, lng: 97.2333 },
+  { name: "ကောကရိတ်", lat: 16.5500, lng: 97.8667 },
+  { name: "သံဖြူဇရပ်", lat: 17.2167, lng: 97.9167 },
+  { name: "ကရင်နီ (လွိုင်ကော်)", lat: 19.6744, lng: 97.2127 },
+  { name: "ဒေးဒရဲ", lat: 16.6167, lng: 97.5667 },
+  { name: "မြောင်", lat: 19.3667, lng: 95.4333 },
+  { name: "ဘုတလင်", lat: 21.8333, lng: 95.2500 },
+  { name: "ရေနံချောင်း", lat: 20.5500, lng: 94.6333 },
+  { name: "ဂန့်ဂေါ", lat: 22.1833, lng: 94.1333 },
+];
+
+const DEG = Math.PI / 180;
+function julianDay(year, month, day, hour) {
+  if (month <= 2) { year -= 1; month += 12; }
+  const A = Math.floor(year / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + hour / 24 + B - 1524.5;
+}
+function lahiriAyanamsa(jd) {
+  const T = (jd - 2451545.0) / 36525;
+  return 23.85 + 50.2564 / 3600 * (jd - 2415020.3135) / 36525 * 100;
+}
+function sunLongitude(jd) {
+  const n = jd - 2451545.0;
+  const L = (280.460 + 0.9856474 * n) % 360;
+  const g = ((357.528 + 0.9856003 * n) % 360) * DEG;
+  return (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g) + 360) % 360;
+}
+function moonLongitude(jd) {
+  const n = jd - 2451545.0;
+  const L = (218.316 + 13.176396 * n) % 360;
+  const M = ((134.963 + 13.064993 * n) % 360) * DEG;
+  const F = ((93.272 + 13.229350 * n) % 360) * DEG;
+  return (L + 6.289 * Math.sin(M) - 1.274 * Math.sin(2 * F - M) + 0.658 * Math.sin(2 * F) + 360) % 360;
+}
+function marsLongitude(jd) {
+  const n = jd - 2451545.0;
+  const L = (355.433 + 0.5240208 * n) % 360;
+  const M = ((19.373 + 0.5240208 * n) % 360) * DEG;
+  return (L + 10.691 * Math.sin(M) + 0.623 * Math.sin(2 * M) + 360) % 360;
+}
+function mercuryLongitude(jd) {
+  const n = jd - 2451545.0;
+  const L = (252.251 + 4.0923344 * n) % 360;
+  const M = ((174.791 + 4.0923344 * n) % 360) * DEG;
+  return (L + 23.440 * Math.sin(M) + 2.986 * Math.sin(2 * M) + 360) % 360;
+}
+function jupiterLongitude(jd) {
+  const n = jd - 2451545.0;
+  const L = (34.351 + 0.0830853 * n) % 360;
+  const M = ((20.020 + 0.0830853 * n) % 360) * DEG;
+  return (L + 5.555 * Math.sin(M) + 0.168 * Math.sin(2 * M) + 360) % 360;
+}
+function venusLongitude(jd) {
+  const n = jd - 2451545.0;
+  const L = (181.980 + 1.6021302 * n) % 360;
+  const M = ((212.448 + 1.6021302 * n) % 360) * DEG;
+  return (L + 0.776 * Math.sin(M) + 360) % 360;
+}
+function saturnLongitude(jd) {
+  const n = jd - 2451545.0;
+  const L = (50.077 + 0.0334429 * n) % 360;
+  const M = ((317.020 + 0.0334429 * n) % 360) * DEG;
+  return (L + 6.397 * Math.sin(M) + 0.191 * Math.sin(2 * M) + 360) % 360;
+}
+function uranus_Long(jd) {
+  const n = jd - 2451545.0;
+  return ((314.055 + 0.0117207 * n) + 360) % 360;
+}
+function neptune_Long(jd) {
+  const n = jd - 2451545.0;
+  return ((304.348 + 0.0059840 * n) + 360) % 360;
+}
+function rahu_Long(jd) {
+  const n = jd - 2451545.0;
+  return ((125.044 - 0.0529539 * n) % 360 + 360) % 360;
+}
+function ketu_Long(jd) { return (rahu_Long(jd) + 180) % 360; }
+
+function ascendant(jd, lat, lng) {
+  const T = (jd - 2451545.0) / 36525;
+  const gmst = (280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T - T * T * T / 38710000) % 360;
+  const lmst = ((gmst + lng) % 360 + 360) % 360;
+  const eps = (23.439291 - 0.013004 * T) * DEG;
+  const lmstR = lmst * DEG;
+  const latR = lat * DEG;
+  const asc = Math.atan2(Math.cos(lmstR), -(Math.sin(lmstR) * Math.cos(eps) + Math.tan(latR) * Math.sin(eps)));
+  return ((asc / DEG) + 360) % 360;
+}
+
+const NAKSHATRAS = [
+  { name: "အာဿဝနီ", lord: "ကိတ်", from: 0 },
+  { name: "ဗရဏီ", lord: "သောကြာ", from: 13.3333 },
+  { name: "ကြတ္တိကာ", lord: "နေ", from: 26.6667 },
+  { name: "ရောဟိဏီ", lord: "လ", from: 40 },
+  { name: "မိဂသိ", lord: "အင်္ဂါ", from: 53.3333 },
+  { name: "အဒြ", lord: "ရာဟု", from: 66.6667 },
+  { name: "ပုဏဖုသျှု", lord: "ကြာသပတေး", from: 80 },
+  { name: "ဖုသျှ", lord: "စနေ", from: 93.3333 },
+  { name: "အဿလိသ", lord: "ဗုဒ္ဓ", from: 106.6667 },
+  { name: "မာဃ", lord: "ကိတ်", from: 120 },
+  { name: "ပြုဗ္ဗဖလ္ဂုနီ", lord: "သောကြာ", from: 133.3333 },
+  { name: "ဥတ္တရဖလ္ဂုနီ", lord: "နေ", from: 146.6667 },
+  { name: "ဟသတ", lord: "လ", from: 160 },
+  { name: "စိတြ", lord: "အင်္ဂါ", from: 173.3333 },
+  { name: "သွာတိ", lord: "ရာဟု", from: 186.6667 },
+  { name: "ဝိသာခါ", lord: "ကြာသပတေး", from: 200 },
+  { name: "အနုရာဓာ", lord: "စနေ", from: 213.3333 },
+  { name: "ဇေဌ", lord: "ဗုဒ္ဓ", from: 226.6667 },
+  { name: "မူလ", lord: "ကိတ်", from: 240 },
+  { name: "ပြုဗ္ဗာသာဠ်", lord: "သောကြာ", from: 253.3333 },
+  { name: "ဥတ္တရာသဠ်", lord: "နေ", from: 266.6667 },
+  { name: "သရဝဏ်", lord: "လ", from: 280 },
+  { name: "ဓနသိဒ္ဓ", lord: "အင်္ဂါ", from: 293.3333 },
+  { name: "သတ္တဗိသျှ", lord: "ရာဟု", from: 306.6667 },
+  { name: "ပြဗ္ဗဘဒြပိုဒ်", lord: "ကြာသပတေး", from: 320 },
+  { name: "ဥတ္တရဘဒြ", lord: "စနေ", from: 333.3333 },
+  { name: "ရေဝတီ", lord: "ဗုဒ္ဓ", from: 346.6667 },
+];
+
+const SUB_LORDS_ORDER = ["ကိတ်","သောကြာ","နေ","လ","အင်္ဂါ","ရာဟု","ကြာသပတေး","စနေ","ဗုဒ္ဓ"];
+const DASHA_YEARS = { "ကိတ်":7,"သောကြာ":20,"နေ":6,"လ":10,"အင်္ဂါ":7,"ရာဟု":18,"ကြာသပတေး":16,"စနေ":19,"ဗုဒ္ဓ":17 };
+const TOTAL_DASHA = 120;
+
+function getNakshatraInfo(deg) {
+  const d = ((deg % 360) + 360) % 360;
+  let nak = NAKSHATRAS[0];
+  for (let i = NAKSHATRAS.length - 1; i >= 0; i--) {
+    if (d >= NAKSHATRAS[i].from) { nak = NAKSHATRAS[i]; break; }
+  }
+  const withinNak = d - nak.from;
+  const subSize = 13.3333 / TOTAL_DASHA;
+  const lordIdx = SUB_LORDS_ORDER.indexOf(nak.lord);
+  let sub = "", subLord = "", subSubLord = "";
+  let acc = 0;
+  for (let i = 0; i < 9; i++) {
+    const planet = SUB_LORDS_ORDER[(lordIdx + i) % 9];
+    const subSpan = subSize * DASHA_YEARS[planet];
+    if (withinNak <= acc + subSpan) {
+      sub = planet;
+      const withinSub = withinNak - acc;
+      const subSubSize = subSpan / TOTAL_DASHA;
+      let acc2 = 0;
+      for (let j = 0; j < 9; j++) {
+        const planet2 = SUB_LORDS_ORDER[(SUB_LORDS_ORDER.indexOf(planet) + j) % 9];
+        const ss = subSubSize * DASHA_YEARS[planet2];
+        if (withinSub <= acc2 + ss) { subSubLord = planet2; break; }
+        acc2 += ss;
+      }
+      break;
+    }
+    acc += subSpan;
+  }
+  return { nakshatra: nak.name, lord: nak.lord, sub, subSubLord };
+}
+function getRasiName(deg) {
+  const signsMM = ["မိဿ","ပြိဿ","မေထုန်","ကရကဋ်","သိဟ်","ကန်","တူ","ဗြစ္ဆာ","ဓနုး","မကာရ","ကုမ်","မိန်"];
+  return signsMM[Math.floor(((deg % 360) + 360) % 360 / 30)];
+}
+function getDegMinStr(deg) {
+  const d = ((deg % 360) + 360) % 360;
+  const withinSign = d % 30;
+  const degrees = Math.floor(withinSign);
+  const minutes = Math.round((withinSign - degrees) * 60);
+  return `${degrees}°${minutes.toString().padStart(2,"0")}'`;
+}
+const RASI_LORD = {
+  "မိဿ":"အင်္ဂါ","ပြိဿ":"သောကြာ","မေထုန်":"ဗုဒ္ဓ","ကရကဋ်":"လ",
+  "သိဟ်":"နေ","ကန်":"ဗုဒ္ဓ","တူ":"သောကြာ","ဗြစ္ဆာ":"အင်္ဂါ",
+  "ဓနုး":"ကြာသပတေး","မကာရ":"စနေ","ကုမ်":"စနေ","မိန်":"ကြာသပတေး",
+};
+
+function calculateKP(birthYear, birthMonth, birthDay, birthHour, birthMinute, isPM, lat, lng) {
+  let hour = birthHour + birthMinute / 60;
+  if (isPM && birthHour !== 12) hour += 12;
+  if (!isPM && birthHour === 12) hour = birthMinute / 60;
+  const hourUT = hour - 6.5;
+  const jd = julianDay(birthYear, birthMonth, birthDay, hourUT);
+  const now = new Date();
+  const jdNow = julianDay(now.getFullYear(), now.getMonth() + 1, now.getDate(), (now.getHours() + now.getMinutes()/60) - 6.5);
+  const ayanamsa = lahiriAyanamsa(jd);
+  const siderealDeg = (tropDeg) => ((tropDeg - ayanamsa) % 360 + 360) % 360;
+  const asc = siderealDeg(ascendant(jd, lat, lng));
+  const ascTransit = siderealDeg(ascendant(jdNow, lat, lng));
+  const planets = {
+    "နေ":    { lon: siderealDeg(sunLongitude(jd)) },
+    "လ":     { lon: siderealDeg(moonLongitude(jd)) },
+    "အင်္ဂါ": { lon: siderealDeg(marsLongitude(jd)) },
+    "ဗုဒ္ဓ":  { lon: siderealDeg(mercuryLongitude(jd)) },
+    "ကြာသပတေး": { lon: siderealDeg(jupiterLongitude(jd)) },
+    "သောကြာ": { lon: siderealDeg(venusLongitude(jd)) },
+    "စနေ":   { lon: siderealDeg(saturnLongitude(jd)) },
+    "ရာဟု":  { lon: siderealDeg(rahu_Long(jd)) },
+    "ကိတ်":  { lon: siderealDeg(ketu_Long(jd)) },
+  };
+  const transitPlanets = {
+    "နေ":    { lon: siderealDeg(sunLongitude(jdNow)) },
+    "လ":     { lon: siderealDeg(moonLongitude(jdNow)) },
+    "အင်္ဂါ": { lon: siderealDeg(marsLongitude(jdNow)) },
+    "ဗုဒ္ဓ":  { lon: siderealDeg(mercuryLongitude(jdNow)) },
+    "ကြာသပတေး": { lon: siderealDeg(jupiterLongitude(jdNow)) },
+    "သောကြာ": { lon: siderealDeg(venusLongitude(jdNow)) },
+    "စနေ":   { lon: siderealDeg(saturnLongitude(jdNow)) },
+    "ရာဟု":  { lon: siderealDeg(rahu_Long(jdNow)) },
+    "ကိတ်":  { lon: siderealDeg(ketu_Long(jdNow)) },
+  };
+  Object.keys(planets).forEach(p => {
+    const info = getNakshatraInfo(planets[p].lon);
+    planets[p] = { ...planets[p], rasi: getRasiName(planets[p].lon), ...info };
+  });
+  Object.keys(transitPlanets).forEach(p => {
+    const info = getNakshatraInfo(transitPlanets[p].lon);
+    transitPlanets[p] = { ...transitPlanets[p], rasi: getRasiName(transitPlanets[p].lon), ...info };
+  });
+  const moonInfo = getNakshatraInfo(planets["လ"].lon);
+  const moonNakIdx = NAKSHATRAS.findIndex(n => n.name === moonInfo.nakshatra);
+  const moonLordIdx = SUB_LORDS_ORDER.indexOf(moonInfo.lord);
+  const dashaSequence = [];
+  let dashaStart = new Date(birthYear, birthMonth - 1, birthDay, birthHour, birthMinute);
+  const moonNak = NAKSHATRAS[moonNakIdx];
+  const moonWithinNak = planets["လ"].lon - moonNak.from;
+  const nakSpan = 13.3333;
+  const elapsedFraction = moonWithinNak / nakSpan;
+  const firstLord = moonInfo.lord;
+  const firstYears = DASHA_YEARS[firstLord];
+  const elapsedYears = elapsedFraction * firstYears;
+  dashaStart = new Date(birthYear, birthMonth - 1, birthDay);
+  dashaStart.setFullYear(dashaStart.getFullYear() - Math.floor(elapsedYears));
+  dashaStart.setMonth(dashaStart.getMonth() - Math.round((elapsedYears % 1) * 12));
+  for (let i = 0; i < 9; i++) {
+    const lord = SUB_LORDS_ORDER[(moonLordIdx + i) % 9];
+    const years = DASHA_YEARS[lord];
+    const end = new Date(dashaStart);
+    end.setFullYear(end.getFullYear() + years);
+    dashaSequence.push({
+      lord,
+      start: `${dashaStart.getDate().toString().padStart(2,"0")}/${(dashaStart.getMonth()+1).toString().padStart(2,"0")}/${dashaStart.getFullYear()}`,
+      end: `${end.getDate().toString().padStart(2,"0")}/${(end.getMonth()+1).toString().padStart(2,"0")}/${end.getFullYear()}`,
+    });
+    dashaStart = new Date(end);
+  }
+  const houseOf = (lon) => {
+    const diff = ((lon - asc) % 360 + 360) % 360;
+    return Math.floor(diff / 30) + 1;
+  };
+  const bhavaCusps = Array.from({length: 12}, (_, i) => {
+    const lon = (asc + i * 30) % 360;
+    const nak = getNakshatraInfo(lon);
+    return { house: i+1, lon, rasi: getRasiName(lon), deg: getDegMinStr(lon), lord: nak.lord, sub: nak.sub };
+  });
+  const PLANET_LIST = ["နေ","လ","အင်္ဂါ","ဗုဒ္ဓ","ကြာသပတေး","သောကြာ","စနေ","ရာဟု","ကိတ်"];
+  const houseOccupants = {};
+  for (let h = 1; h <= 12; h++) houseOccupants[h] = [];
+  PLANET_LIST.forEach(p => {
+    const h = houseOf(planets[p].lon);
+    if (h >= 1 && h <= 12) houseOccupants[h].push(p);
+  });
+  const significators = {};
+  PLANET_LIST.forEach(p => {
+    const sigs = new Set();
+    sigs.add(houseOf(planets[p].lon));
+    for (let h = 1; h <= 12; h++) {
+      if (RASI_LORD[bhavaCusps[h-1].rasi] === p) sigs.add(h);
+    }
+    for (let h = 1; h <= 12; h++) {
+      houseOccupants[h].forEach(occ => {
+        if (planets[occ].lord === p) sigs.add(h);
+        if (planets[occ].sub === p) sigs.add(h);
+      });
+    }
+    significators[p] = Array.from(sigs).sort((a,b) => a - b);
+  });
+  const parseFmtDate = (s) => {
+    const [dd,mm,yyyy] = s.split("/");
+    return new Date(+yyyy, +mm-1, +dd);
+  };
+  const fmt = (d) => `${d.getDate().toString().padStart(2,"0")}/${(d.getMonth()+1).toString().padStart(2,"0")}/${d.getFullYear()}`;
+  const antardasha = dashaSequence.map(dasha => {
+    const mahaLord = dasha.lord;
+    const mahaLordIdx = SUB_LORDS_ORDER.indexOf(mahaLord);
+    const antarDashas = [];
+    let antarStart = parseFmtDate(dasha.start);
+    for (let i = 0; i < 9; i++) {
+      const antarLord = SUB_LORDS_ORDER[(mahaLordIdx + i) % 9];
+      const antarDays = (DASHA_YEARS[mahaLord] * DASHA_YEARS[antarLord] / TOTAL_DASHA) * 365.25;
+      const antarEnd = new Date(antarStart.getTime() + antarDays * 86400000);
+      const antarLordIdx = SUB_LORDS_ORDER.indexOf(antarLord);
+      const pratyDashas = [];
+      let pratyStart = new Date(antarStart);
+      for (let j = 0; j < 9; j++) {
+        const pratyLord = SUB_LORDS_ORDER[(antarLordIdx + j) % 9];
+        const pratyDays = (DASHA_YEARS[mahaLord] * DASHA_YEARS[antarLord] * DASHA_YEARS[pratyLord] / (TOTAL_DASHA * TOTAL_DASHA)) * 365.25;
+        const pratyEnd = new Date(pratyStart.getTime() + pratyDays * 86400000);
+        pratyDashas.push({ lord: pratyLord, start: fmt(pratyStart), end: fmt(pratyEnd) });
+        pratyStart = new Date(pratyEnd);
+      }
+      antarDashas.push({ lord: antarLord, start: fmt(antarStart), end: fmt(antarEnd), pratyDashas });
+      antarStart = new Date(antarEnd);
+    }
+    return { mahaLord, antarDashas };
+  });
+  const ascInfo = getNakshatraInfo(asc);
+  const natalRulingPlanets = [
+    { label: "နေ့သခင်ဂြိုဟ်",       val: getDayLord(jd) },
+    { label: "စန်းသခင်ဂြိုဟ်",       val: RASI_LORD[planets["လ"].rasi] || "" },
+    { label: "စန်းစီးနက္ခတ်သခင်ဂြိုဟ်",     val: moonInfo.lord },
+    { label: "စန်းစီးဘုတ္တိသခင်ဂြိုဟ်",       val: moonInfo.sub },
+    { label: "လဂ်သခင်ဂြိုဟ်",     val: RASI_LORD[getRasiName(asc)] || "" },
+    { label: "လဂ်စီးနက္ခတ်သခင်ဂြိုဟ်",   val: ascInfo.lord },
+    { label: "လဂ်ဘုတ္တိသခင်ဂြိုဟ်",     val: ascInfo.sub },
+  ];
+  return { planets, transitPlanets, asc, ascTransit, bhavaCusps, dashaSequence, moonInfo, ayanamsa, jd, significators, antardasha, houseOccupants, natalRulingPlanets };
+}
+
+function getHoraryAscendant(num) {
+  const spanDeg = 360 / 249;
+  return (num - 1) * spanDeg;
+}
+function getHoraryNakInfo(num) {
+  const spanDeg = 360 / 249;
+  const lon = (num - 1) * spanDeg;
+  return getNakshatraInfo(lon);
+}
+
+function calculateHorary(horaryNum, queryYear, queryMonth, queryDay, queryHour, queryMinute, isPM, lat, lng) {
+  let hour = queryHour + queryMinute / 60;
+  if (isPM && queryHour !== 12) hour += 12;
+  if (!isPM && queryHour === 12) hour = queryMinute / 60;
+  const hourUT = hour - 6.5;
+  const jd = julianDay(queryYear, queryMonth, queryDay, hourUT);
+  const ayanamsa = lahiriAyanamsa(jd);
+  const sid = (t) => ((t - ayanamsa) % 360 + 360) % 360;
+  const spanDeg = 360 / 249;
+  const horaryAsc = ((horaryNum - 1) * spanDeg + 360) % 360;
+  const mkPlanets = (j) => ({
+    "နေ":{ lon: sid(sunLongitude(j)) },
+    "လ":{ lon: sid(moonLongitude(j)) },
+    "အင်္ဂါ":{ lon: sid(marsLongitude(j)) },
+    "ဗုဒ္ဓ":{ lon: sid(mercuryLongitude(j)) },
+    "ကြာသပတေး":{ lon: sid(jupiterLongitude(j)) },
+    "သောကြာ":{ lon: sid(venusLongitude(j)) },
+    "စနေ":{ lon: sid(saturnLongitude(j)) },
+    "ရာဟု":{ lon: sid(rahu_Long(j)) },
+    "ကိတ်":{ lon: sid(ketu_Long(j)) },
+  });
+  const enrich = (pl) => {
+    Object.keys(pl).forEach(p => {
+      pl[p] = { ...pl[p], rasi: getRasiName(pl[p].lon), ...getNakshatraInfo(pl[p].lon) };
+    });
+    return pl;
+  };
+  const planets = enrich(mkPlanets(jd));
+  const ascInfo = getNakshatraInfo(horaryAsc);
+  const ascRasi = getRasiName(horaryAsc);
+  const bhavaCusps = Array.from({length:12},(_,i) => {
+    const lon = (horaryAsc + i*30) % 360;
+    const nak = getNakshatraInfo(lon);
+    return { house: i+1, lon, rasi: getRasiName(lon), deg: getDegMinStr(lon), lord: nak.lord, sub: nak.sub };
+  });
+  const PLANET_LIST = ["နေ","လ","အင်္ဂါ","ဗုဒ္ဓ","ကြာသပတေး","သောကြာ","စနေ","ရာဟု","ကိတ်"];
+  const houseOf = (lon) => Math.floor((((lon - horaryAsc) % 360 + 360) % 360) / 30) + 1;
+  const houseOccupants = {};
+  for (let h=1;h<=12;h++) houseOccupants[h]=[];
+  PLANET_LIST.forEach(p => { const h=houseOf(planets[p].lon); if(h>=1&&h<=12) houseOccupants[h].push(p); });
+  const significators = {};
+  PLANET_LIST.forEach(p => {
+    const sigs = new Set();
+    sigs.add(houseOf(planets[p].lon));
+    for(let h=1;h<=12;h++) { if(RASI_LORD[bhavaCusps[h-1].rasi]===p) sigs.add(h); }
+    for(let h=1;h<=12;h++) { houseOccupants[h].forEach(occ => { if(planets[occ].lord===p) sigs.add(h); if(planets[occ].sub===p) sigs.add(h); }); }
+    significators[p] = Array.from(sigs).sort((a,b)=>a-b);
+  });
+  const moonInfo = getNakshatraInfo(planets["လ"].lon);
+  const rulingPlanets = [
+    { label: "နေ့သခင်ဂြိုဟ်",     val: getDayLord(jd) },
+    { label: "စန်းသခင်ဂြိုဟ်",     val: RASI_LORD[planets["လ"].rasi] || "" },
+    { label: "စန်းစီးနက္ခတ်သခင်ဂြိုဟ်",   val: moonInfo.lord },
+    { label: "စန်းဘုတ္တိသခင်ဂြိုဟ်",     val: moonInfo.sub },
+    { label: "လဂ်သခင်ဂြိုဟ်",   val: RASI_LORD[ascRasi] || "" },
+    { label: "လဂ်စီးနက္ခတ်သခင်ဂြိုဟ်", val: ascInfo.lord },
+    { label: "လဂ်ဘုတ္တိသခင်ဂြိုဟ်",   val: ascInfo.sub },
+  ];
+  return { planets, horaryAsc, ascInfo, ascRasi, bhavaCusps, significators, houseOccupants, rulingPlanets, horaryNum, queryDate:`${queryDay}/${queryMonth}/${queryYear}`, queryTime:`${queryHour}:${queryMinute.toString().padStart(2,"0")} ${isPM?"PM":"AM"}` };
+}
+
+function getDayLord(jd) {
+  const dow = Math.floor(jd + 1.5) % 7;
+  const lords = ["နေ","လ","အင်္ဂါ","ဗုဒ္ဓ","ကြာသပတေး","သောကြာ","စနေ"];
+  return lords[dow];
+}
+
+/* ============================================================
+   APP STATE
+   ============================================================ */
+const S = {nPM:false,hPM:false,nCity:null,hCity:null,result:null,hResult:null,pg:1,openDasha:-1,openAntar:'',sigV:'planet',hSigV:'planet'};
+const SYM = {"နေ":"☉","လ":"☽","အင်္ဂါ":"♂","ဗုဒ္ဓ":"☿","ကြာသပတေး":"♃","သောကြာ":"♀","စနေ":"♄","ရာဟု":"Rā","ကိတ်":"Ke"};
+const PL = ["နေ","လ","အင်္ဂါ","ဗုဒ္ဓ","ကြာသပတေး","သောကြာ","စနေ","ရာဟု","ကိတ်"];
+const BM = {1:"ကိုယ်ရည်ကိုယ်သွေး",2:"ဥစ္စာ",3:"မောင်နှမ",4:"မိဘ/အိမ်",5:"သားသမီး",6:"ရောဂါ/ရန်",7:"အိမ်ထောင်",8:"သေဘေး",9:"ဘာသာ",10:"အသက်မွေး",11:"ဆုံးမှု",12:"အကုန်"};
+
+function switchMode(m){
+  document.getElementById('natalForm').style.display=m==='natal'?'block':'none';
+  document.getElementById('horaryForm').style.display=m==='horary'?'block':'none';
+  document.getElementById('natalResult').style.display='none';
+  document.getElementById('horaryResult').style.display='none';
+  document.getElementById('mNatal').className='mbtn'+(m==='natal'?' on':'');
+  document.getElementById('mHorary').className='mbtn'+(m==='horary'?' on':'');
+}
+function setAP(p,isPM){
+  if(p==='n'){S.nPM=isPM;}else{S.hPM=isPM;}
+  document.getElementById(p+'AM').className='ap'+(isPM?'':' on');
+  document.getElementById(p+'PM').className='ap'+(isPM?' on':'');
+}
+function citySearch(p,val){
+  const drop=document.getElementById(p==='n'?'nDrop':'hDrop');
+  if(p==='n')S.nCity=null;else S.hCity=null;
+  if(!val||val.length<1){drop.style.display='none';return;}
+  const res=MYANMAR_CITIES.filter(c=>c.name.includes(val)).slice(0,8);
+  if(!res.length){drop.style.display='none';return;}
+  drop.innerHTML=res.map(c=>'<div class="ci" onclick="selCity(\''+p+'\',\''+c.name+'\','+c.lat+','+c.lng+')">'+c.name+' <span style="font-size:10px;color:var(--dim);font-family:var(--font-mono)">('+c.lat.toFixed(2)+'N)</span></div>').join('');
+  drop.style.display='block';
+}
+function selCity(p,name,lat,lng){
+  if(p==='n'){S.nCity={name,lat,lng};document.getElementById('nCityIn').value=name;document.getElementById('nDrop').style.display='none';document.getElementById('nCityInfo').textContent='✓ '+lat+'N · '+lng+'E';}
+  else{S.hCity={name,lat,lng};document.getElementById('hCityIn').value=name;document.getElementById('hDrop').style.display='none';document.getElementById('hCityInfo').textContent='✓ '+lat+'N · '+lng+'E';}
+}
+function prevHorary(v){
+  const n=parseInt(v),el=document.getElementById('hPrev');
+  if(!n||n<1||n>249){el.style.display='none';return;}
+  const hasc=((n-1)*360/249+360)%360;
+  const info=getNakshatraInfo(hasc);
+  el.style.display='block';
+  el.innerHTML='လဂ်: <b style="color:var(--gold-hi)">'+getRasiName(hasc)+'</b> · နက်: <b style="color:var(--gold-hi)">'+info.lord+'</b> · ဘုတ်: <b style="color:var(--gold-hi)">'+info.sub+'</b>';
+}
+function doNatal(){
+  const name=document.getElementById('nName').value.trim();
+  const day=parseInt(document.getElementById('nDay').value);
+  const month=parseInt(document.getElementById('nMonth').value);
+  const year=parseInt(document.getElementById('nYear').value);
+  const hour=parseInt(document.getElementById('nHour').value);
+  const min=parseInt(document.getElementById('nMin').value||0);
+  if(!name||!day||!month||!year||!hour||!S.nCity){alert('အချက်အလက်အားလုံး ဖြည့်ပေးပါ');return;}
+  try{
+    const res=calculateKP(year,month,day,hour,min,S.nPM,S.nCity.lat,S.nCity.lng);
+    res.name=name;res.birthDate=day+'/'+month+'/'+year;
+    res.birthTime=hour+':'+(min+'').padStart(2,'0')+' '+(S.nPM?'PM':'AM');
+    res.city=S.nCity.name;
+    S.result=res;S.pg=1;S.openDasha=-1;S.openAntar='';
+    document.getElementById('nMeta').textContent=name+' · '+res.birthDate+' · '+res.birthTime+' · '+res.city;
+    renderPg1();renderPg2();renderPg3();
+    showPg(1);
+    document.getElementById('natalForm').style.display='none';
+    document.getElementById('natalResult').style.display='block';
+  }catch(e){alert('Error: '+e.message);}
+}
+
+const Q_HOUSES = {
+  marriage:    {primary:[7,11,2],  negative:[6,8,12], label:"လက်ထပ်မှု", icon:"💍"},
+  love:        {primary:[5,11,7],  negative:[6,8,12], label:"ချစ်ရေး",    icon:"❤️"},
+  reunion:     {primary:[7,11,5],  negative:[6,8,12], label:"ပြန်ဆုံမှု", icon:"🤝"},
+  job:         {primary:[6,10,11], negative:[5,8,12], label:"အလုပ်ရမှု",  icon:"💼"},
+  business:    {primary:[7,10,11], negative:[6,8,12], label:"စီးပွားရေး", icon:"📈"},
+  promotion:   {primary:[6,10,11], negative:[5,8,12], label:"ရာထူးတိုး",  icon:"⬆️"},
+  foreign_job: {primary:[3,9,10,12],negative:[6,8],   label:"နိုင်ငံခြားအလုပ်",icon:"✈️"},
+  property:    {primary:[4,11,12], negative:[6,8],    label:"အိမ်မြေ",    icon:"🏠"},
+  vehicle:     {primary:[4,11,12], negative:[6,8],    label:"ယာဉ်ရမှု",   icon:"🚗"},
+  loan:        {primary:[6,11],    negative:[5,8,12], label:"ချေးငွေ",    icon:"💰"},
+  health:      {primary:[1,5,11],  negative:[6,8,12], label:"ကျန်းမာရေး", icon:"🏥"},
+  operation:   {primary:[6,8,12],  negative:[1,5,11], label:"ခွဲစိတ်မှု", icon:"🔪"},
+  exam:        {primary:[4,9,11],  negative:[6,8,12], label:"စာမေးပွဲ",   icon:"📚"},
+  abroad:      {primary:[3,9,12],  negative:[6,8],    label:"နိုင်ငံခြားခရီး",icon:"🌏"},
+  travel:      {primary:[3,9,11],  negative:[6,8,12], label:"ခရီးစဉ်",    icon:"🚂"},
+  legal:       {primary:[6,10,11], negative:[5,8,12], label:"တရားမှု",    icon:"⚖️"},
+  lost:        {primary:[2,4,11],  negative:[6,8,12], label:"ပျောက်ဆုံးမှု",icon:"🔍"},
+  pregnancy:   {primary:[2,5,11],  negative:[6,8,12], label:"သားအိမ်",   icon:"👶"},
+  money_in:    {primary:[2,11],     negative:[6,8,12], label:"ငွေဝင်ကိန်း",  icon:"💵"},
+  marriage_fate:{primary:[7,11,2],  negative:[6,8,12], label:"အိမ်ထောင်ကျကိန်း",icon:"💒"},
+  go_abroad:   {primary:[3,9,12],   negative:[6,8],    label:"နိုင်ငံခြားသွားမှု",icon:"🌏"},
+  interview:   {primary:[6,10,11],  negative:[5,8,12], label:"အင်တာဗျူး",    icon:"🎙️"},
+  plan_success:{primary:[1,10,11],  negative:[6,8,12], label:"အကြံအစီ",     icon:"🎯"},
+  buy_gold:    {primary:[2,11],     negative:[6,8,12], label:"ရွှေဝယ်မှု",   icon:"🥇"},
+  lottery:     {primary:[2,5,8,11], negative:[6,12],   label:"ထီပေါက်မှု",  icon:"🎰"},
+};
+
+function analyzeYesNo(qType, significators, bhavaCusps, planets, ascLon) {
+  const qData = Q_HOUSES[qType];
+  if (!qData) return null;
+  const ascInfo = getNakshatraInfo(ascLon);
+  let positiveHits = 0, negativeHits = 0;
+  const sigDetails = [];
+  qData.primary.forEach(h => {
+    const cusp = bhavaCusps[h-1];
+    if (!cusp) return;
+    const subLord = cusp.sub;
+    const subSigs = significators[subLord] || [];
+    const posHit = qData.primary.filter(ph => subSigs.includes(ph)).length;
+    const negHit = qData.negative.filter(nh => subSigs.includes(nh)).length;
+    positiveHits += posHit;
+    negativeHits += negHit;
+    sigDetails.push({house: h, subLord, subSigs, posHit, negHit});
+  });
+  const ascSubLord = ascInfo.sub;
+  const ascSubSigs = significators[ascSubLord] || [];
+  const ascPosHit = qData.primary.filter(ph => ascSubSigs.includes(ph)).length;
+  const ascNegHit = qData.negative.filter(nh => ascSubSigs.includes(nh)).length;
+  const h11cusp = bhavaCusps[10];
+  const h11SubLord = h11cusp ? h11cusp.sub : null;
+  const h11Sigs = h11SubLord ? (significators[h11SubLord] || []) : [];
+  const h11PosHit = qData.primary.filter(ph => h11Sigs.includes(ph)).length;
+  const h11NegHit = qData.negative.filter(nh => h11Sigs.includes(nh)).length;
+  const totalPos = positiveHits + h11PosHit * 2 + ascPosHit;
+  const totalNeg = negativeHits + h11NegHit * 2 + ascNegHit;
+  let verdict, color, pct;
+  if (totalPos === 0 && totalNeg === 0) {
+    verdict = "မရေရာ"; color = "#8791a8"; pct = 50;
+  } else {
+    const ratio = totalPos / (totalPos + totalNeg);
+    pct = Math.round(ratio * 100);
+    if (pct >= 70) { verdict = "YES ✦ ဖြစ်နိုင်သည်"; color = "#86c98f"; }
+    else if (pct >= 55) { verdict = "YES (အားနည်း)"; color = "#a8d97b"; }
+    else if (pct <= 30) { verdict = "NO ✦ မဖြစ်နိုင်"; color = "#e08585"; }
+    else if (pct <= 45) { verdict = "NO (အားနည်း)"; color = "#e0a878"; }
+    else { verdict = "မရေရာ / သောင်းကျန်း"; color = "#e6cf8b"; }
+  }
+  return {verdict, color, pct, sigDetails, h11SubLord, h11Sigs, h11PosHit, h11NegHit, qData};
+}
+
+function renderYesNo(qType, result) {
+  if (!qType) return '';
+  const r = analyzeYesNo(qType, result.significators, result.bhavaCusps, result.planets, result.horaryAsc);
+  if (!r) return '';
+  const {verdict, color, pct, sigDetails, h11SubLord, h11Sigs, qData} = r;
+  const barW = pct;
+  let h = '<div style="background:var(--surface-3);border:1px solid var(--border-strong);border-radius:var(--radius);padding:18px;margin-bottom:16px">';
+  h += '<div style="text-align:center;margin-bottom:14px">';
+  h += '<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;letter-spacing:1px">'+qData.icon+' '+qData.label+'</div>';
+  h += '<div style="font-family:var(--font-serif);font-size:22px;font-weight:600;color:'+color+';letter-spacing:1px">'+verdict+'</div>';
+  h += '<div style="margin:12px auto;max-width:220px;height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden">';
+  h += '<div style="height:100%;width:'+barW+'%;background:'+color+';border-radius:4px;transition:width 0.5s"></div></div>';
+  h += '<div style="font-size:11px;color:var(--muted);font-family:var(--font-mono)">YES %: <b style="color:'+color+'">'+pct+'%</b></div>';
+  h += '</div>';
+  h += '<div style="font-size:10.5px;color:var(--muted);margin-bottom:8px">အဓိက ဘာဝ: ';
+  h += qData.primary.map(v=>'<span class="badge g">'+v+'</span>').join('');
+  h += ' <span style="color:var(--dim)">|</span> ဆန့်ကျင်: ';
+  h += qData.negative.map(v=>'<span class="badge" style="color:var(--red);border-color:rgba(224,133,133,0.3);background:rgba(224,133,133,0.1)">'+v+'</span>').join('');
+  h += '</div>';
+  h += '<div style="font-size:10.5px;color:var(--blue);margin-bottom:6px">H11 ဘုတ် <b style="color:var(--gold-hi)">'+h11SubLord+'</b> → ';
+  h += h11Sigs.map(v=>'<span class="badge">'+v+'</span>').join('')||'(ဘာမျှမဆိုင်)';
+  h += '</div>';
+  h += '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft)">';
+  sigDetails.forEach(d => {
+    h += '<div style="font-size:10.5px;color:var(--text-2);margin-bottom:3px;font-family:var(--font-mono)">H'+d.house+' <span style="color:var(--dim)">→</span> <b style="color:var(--gold-hi);font-weight:500">'+d.subLord+'</b> <span style="color:var(--dim)">['+d.subSigs.join(',')+']</span> ';
+    if (d.posHit > 0) h += '<span style="color:var(--green)">+'+d.posHit+'</span>';
+    if (d.negHit > 0) h += ' <span style="color:var(--red)">-'+d.negHit+'</span>';
+    h += '</div>';
+  });
+  h += '</div></div>';
+  return h;
+}
+
+function doHorary(){
+  const num=parseInt(document.getElementById('hNum').value);
+  const hour=parseInt(document.getElementById('hHour').value);
+  const min=parseInt(document.getElementById('hMin').value||0);
+  const qType=document.getElementById('hQuestion').value;
+  if(!num||num<1||num>249||!hour||!S.hCity){alert('Horary Number (1-249) နဲ့ အချက်အလက်အားလုံး ဖြည့်ပါ');return;}
+  try{
+    const now=new Date();
+    const res=calculateHorary(num,now.getFullYear(),now.getMonth()+1,now.getDate(),hour,min,S.hPM,S.hCity.lat,S.hCity.lng);
+    res.city=S.hCity.name;
+    res.qType=qType;
+    S.hResult=res;S.hSigV='planet';
+    renderHorary();
+    document.getElementById('horaryForm').style.display='none';
+    document.getElementById('horaryResult').style.display='block';
+  }catch(e){alert('Error: '+e.message);}
+}
+function backNatal(){document.getElementById('natalResult').style.display='none';document.getElementById('natalForm').style.display='block';}
+function backHorary(){document.getElementById('horaryResult').style.display='none';document.getElementById('horaryForm').style.display='block';}
+function showPg(n){
+  S.pg=n;
+  [1,2,3].forEach(i=>{document.getElementById('pg'+i).style.display=i===n?'block':'none';});
+  document.querySelectorAll('.ptab').forEach((b,i)=>{b.className='ptab'+(i===n-1?' on':'');});
+}
+
+function mkChart(planets,ascLon,label){
+  const GRID=[[12,1,2,3],[11,null,null,4],[10,null,null,5],[9,8,7,6]];
+  const RNAMES=["","မိဿ","ပြိဿ","မေထုန်","ကရကဋ်","သိဟ်","ကန်","တူ","ဗြစ္ဆာ","ဓနု","မကာရ","ကုမ်","မိန်"];
+  const ascRasiNum=Math.floor(((ascLon%360)+360)%360/30)+1;
+  const rcells={};for(let r=1;r<=12;r++)rcells[r]=[];
+  PL.forEach(p=>{const r=Math.floor(((planets[p].lon%360)+360)%360/30)+1;rcells[r].push(p);});
+  let html='<div><div class="clabel">'+label+'</div><div class="cgrid">';
+  let ctrDone=false;
+  GRID.forEach((row,ri)=>{
+    row.forEach((rasi,ci)=>{
+      if(rasi===null){if(!ctrDone&&ri===1&&ci===1){html+='<div class="cctr" style="grid-column:2/4;grid-row:2/4"><span style="font-family:var(--font-serif);font-size:10px;color:var(--gold);opacity:0.5;letter-spacing:2px">KP</span></div>';ctrDone=true;}return;}
+      const isAsc=rasi===ascRasiNum;
+      const houseNum=((rasi-ascRasiNum+12)%12)+1;
+      html+='<div class="cc'+(isAsc?' asc':'')+'">';
+      html+='<div style="display:flex;justify-content:space-between;align-items:center">';
+      html+='<span class="cnum">'+houseNum+'</span>';
+      html+='<span style="font-family:var(--font-serif);font-size:7px;color:'+(isAsc?'var(--gold-hi)':'var(--dim)')+'">'+(isAsc?'လဂ်':RNAMES[rasi])+'</span>';
+      html+='</div>';
+      if(isAsc)html+='<div style="font-family:var(--font-mono);font-size:7.5px;color:var(--gold-hi);margin:1px 0">'+getDegMinStr(ascLon)+'</div>';
+      (rcells[rasi]||[]).forEach(p=>{html+='<span class="pc'+(planets[p].retro?' r':'')+'">'+SYM[p]+p.slice(0,2)+'</span>';});
+      html+='</div>';
+    });
+  });
+  html+='</div></div>';return html;
+}
+
+function renderPg1(){
+  const r = S.result;
+  let h = '<div class="crow">' +
+          mkChart(r.planets, r.asc, 'မူလဇာတာ') +
+          mkChart(r.transitPlanets, r.ascTransit, 'ကောဇာ (လက်ရှိ)') +
+          '</div>';
+  h+='<div class="stitle">ဘာဝ စည်း (Bhava Cusps)</div>';
+  h+='<table><tr><th>ဘာဝ</th><th>ရာသီ</th><th>အသာ</th><th>နက်</th><th>ဘုတ်</th></tr>';
+  r.bhavaCusps.forEach(b=>{h+='<tr><td class="pn">'+b.house+'</td><td>'+b.rasi+'</td><td style="font-family:var(--font-mono);font-size:10.5px">'+b.deg+'</td><td>'+b.lord+'</td><td style="color:var(--gold-hi)">'+b.sub+'</td></tr>';});
+  h+='</table>';
+  document.getElementById('pg1').innerHTML=h;
+}
+
+function toggleDasha(i){S.openDasha=S.openDasha===i?-1:i;S.openAntar='';renderPg2();}
+function toggleAntar(k){S.openAntar=S.openAntar===k?'':k;renderPg2();}
+function renderPg2(){
+  const r=S.result;
+  const today=new Date();
+  const pd=s=>{const[d,m,y]=s.split('/');return new Date(+y,+m-1,+d);};
+  let h='<div class="stitle">ဂြိုဟ်အကျိုးဆောင် L1-L4</div>';
+  h+='<table><tr><th>ဂြိုဟ်</th><th>L1 ရာသီ</th><th>L2 နက်</th><th>L3 ဘုတ်</th><th>L4</th></tr>';
+  PL.forEach(p=>{const pl=r.planets[p];h+='<tr><td class="pn">'+SYM[p]+' '+p+'</td><td>'+pl.rasi+'</td><td>'+pl.lord+'</td><td>'+pl.sub+'</td><td>'+pl.subSubLord+'</td></tr>';});
+  h+='</table><div class="stitle">မဟာဒသာ</div>';
+  r.dashaSequence.forEach((d,i)=>{
+    const ds=pd(d.start),de=pd(d.end),cur=today>=ds&&today<de,open=S.openDasha===i;
+    h+='<div class="di"><div class="dh'+(cur?' cur':'')+'" onclick="toggleDasha('+i+')">';
+    h+='<div><span class="dl">'+(cur?'→ ':'')+d.lord+'</span>'+(cur?'<span class="dbg">လက်ရှိ</span>':'')+'</div>';
+    h+='<div class="dd">'+d.start+' → '+d.end+'</div><span style="font-size:10px;color:var(--dim)">'+(open?'▲':'▼')+'</span></div>';
+    if(open&&r.antardasha[i]){
+      const ad=r.antardasha[i];
+      h+='<div class="aw"><div class="ah"><span>အနတ်ဒသာ</span><span>စတင်</span><span>ပြီး</span><span></span></div>';
+      ad.antarDashas.forEach((a,j)=>{
+        const as=pd(a.start),ae=pd(a.end),ca=today>=as&&today<ae,k=i+'-'+j,po=S.openAntar===k;
+        h+='<div class="ar'+(ca?' cur':'')+'" onclick="toggleAntar(\''+k+'\')">';
+        h+='<span>'+(ca?'→ ':'')+d.lord+'/'+a.lord+'</span>';
+        h+='<span>'+a.start+'</span><span>'+a.end+'</span><span style="font-size:9px;color:var(--dim)">'+(po?'▲':'▼')+'</span></div>';
+        if(po&&a.pratyDashas){
+          h+='<div class="pw"><div class="ph"><span>ပြတ်နတ်ဒသာ</span><span>စတင်</span><span>ပြီး</span></div>';
+          a.pratyDashas.forEach(pt=>{
+            const ps=pd(pt.start),pe=pd(pt.end),cp=today>=ps&&today<pe;
+            h+='<div class="pr'+(cp?' cur':'')+'">'+(cp?'<span>⬩ ':'')+d.lord+'/'+a.lord+'/'+pt.lord+(cp?'</span>':'')+'<span>'+pt.start+'</span><span>'+pt.end+'</span></div>';
+          });
+          h+='</div>';
+        }
+      });
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  h+='<div class="stitle">Ruling Planets</div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">';
+  h+='<div><div style="font-family:var(--font-serif);font-size:10px;color:var(--gold);text-align:center;margin-bottom:8px;letter-spacing:1.5px">✦ မူလဇာတာ</div><div class="rpg">';
+  (r.natalRulingPlanets||[]).forEach(rp=>{h+='<div class="rpc"><div class="rpl">'+rp.label+'</div><div class="rpv">'+(rp.val||'–')+'</div></div>';});
+  h+='</div></div>';
+  const tAsc=getNakshatraInfo(r.asc),tMoon=getNakshatraInfo(r.transitPlanets['လ'].lon);
+  const trp=[{label:'နေ့သခင်ဂြိုဟ်',val:getDayLord(r.jd)},
+	{label:'စန်းသခင်ဂြိုဟ်',val:RASI_LORD[getRasiName(r.asc)]||''},
+	{label:'လဂ်သခင်ဂြိုဟ်',val:tAsc.lord},
+	{label:'လဂ်စီးဘုတ္တိနက္ခတ်သခင်ဂြိုဟ်',val:tAsc.sub},
+	{label:'စန်းစီးနက္ခတ်သခင်ဂြိုဟ်',val:RASI_LORD[r.transitPlanets['လ'].rasi]||''},
+	{label:'စန်းသခင်ဂြိုဟ်',val:tMoon.lord},{label:'စန်းစီးဘုတ္တိနက္ခတ်သခင်ဂြိုဟ်',val:tMoon.sub}];
+  h+='<div><div style="font-family:var(--font-serif);font-size:10px;color:var(--blue);text-align:center;margin-bottom:8px;letter-spacing:1.5px">✦ Transit</div><div class="rpg">';
+  trp.forEach(rp=>{h+='<div class="rpc tr"><div class="rpl">'+rp.label+'</div><div class="rpv">'+(rp.val||'–')+'</div></div>';});
+  h+='</div></div></div>';
+  document.getElementById('pg2').innerHTML=h;
+}
+
+function setSigV(v){S.sigV=v;renderPg3();}
+function renderPg3(){
+  const{planets,significators,houseOccupants}=S.result;
+  const hs={};for(let h=1;h<=12;h++)hs[h]=PL.filter(p=>(significators[p]||[]).includes(h));
+  let h='<div class="stabs"><button class="stab'+(S.sigV==='planet'?' on':'')+'" onclick="setSigV(\'planet\')">ဂြိုဟ်အလိုက်</button><button class="stab'+(S.sigV==='house'?' on':'')+'" onclick="setSigV(\'house\')">ဘာဝအလိုက်</button></div>';
+  if(S.sigV==='planet'){
+    h+='<table><tr><th>ဂြိုဟ်</th><th>Signifies Bhava</th></tr>';
+    PL.forEach(p=>{h+='<tr><td class="pn">'+SYM[p]+' '+p+'</td><td>'+(significators[p]||[]).map(v=>'<span class="badge">'+v+'</span>').join('')+'</td></tr>';});
+    h+='</table>';
+  }else{
+    h+='<table><tr><th>ဘာဝ</th><th>အဓိပ္ပာယ်</th><th>ဂြိုဟ်</th><th>ရှိနေ</th></tr>';
+    for(let v=1;v<=12;v++){h+='<tr><td class="pn">'+v+'</td><td style="font-size:10px;color:var(--muted)">'+BM[v]+'</td><td>'+hs[v].map(p=>'<span class="badge g">'+p+'</span>').join('')+'</td><td style="font-size:10px;color:var(--muted)">'+((houseOccupants[v]||[]).join(',')||'–')+'</td></tr>';}
+    h+='</table>';
+  }
+  document.getElementById('pg3').innerHTML=h;
+}
+
+function setHSigV(v){S.hSigV=v;renderHorary();}
+function renderHorary(){
+  const r=S.hResult;
+  const{planets,horaryAsc,ascInfo,ascRasi,bhavaCusps,significators,houseOccupants,rulingPlanets,horaryNum,queryDate,queryTime,city}=r;
+  const hs={};for(let h=1;h<=12;h++)hs[h]=PL.filter(p=>(significators[p]||[]).includes(h));
+  let h='<div class="rhdr"><div class="rmeta">Horary No: <b style="color:var(--gold-hi);font-size:14px">'+horaryNum+'</b> · '+queryDate+' · '+queryTime+' · '+city+'</div>';
+  h+='<div class="rtitle">KP HORARY REPORT</div>';
+  h+='<div style="font-size:11px;color:var(--blue);margin-top:8px;font-family:var(--font-mono)">လဂ်: <b style="color:var(--gold-hi)">'+ascRasi+'</b> · နက်: <b style="color:var(--gold-hi)">'+ascInfo.lord+'</b> · ဘုတ်: <b style="color:var(--gold-hi)">'+ascInfo.sub+'</b></div></div>';
+  if(r.qType) h+=renderYesNo(r.qType, r);
+  h+='<div class="stitle">✦ Ruling Planets</div><div class="rpg">';
+  rulingPlanets.forEach(rp=>{h+='<div class="rpc"><div class="rpl">'+rp.label+'</div><div class="rpv">'+(rp.val||'–')+'</div></div>';});
+  h+='</div>';
+  h+='<div class="stitle">ဟောရေရီ ဇာတာ</div>';
+  h+=mkChart(planets,horaryAsc,'Horary Chart · No. '+horaryNum);
+  h+='<div class="stitle">ဂြိုဟ် နေရာ</div>';
+  h+='<table><tr><th>ဂြိုဟ်</th><th>ရာသီ</th><th>နက်</th><th>ဘုတ်</th><th>ဘာဝ</th></tr>';
+  PL.forEach(p=>{
+    const pl=planets[p];
+    const diff=((pl.lon-horaryAsc)%360+360)%360;
+    const hnum=Math.floor(diff/30)+1;
+    h+='<tr><td class="pn">'+SYM[p]+' '+p+'</td><td>'+pl.rasi+'</td><td>'+pl.lord+'</td><td style="color:var(--gold-hi)">'+pl.sub+'</td><td><span class="badge">'+hnum+'</span></td></tr>';
+  });
+  h+='</table>';
+  h+='<div class="stitle">KP Significators</div>';
+  h+='<div class="stabs"><button class="stab'+(S.hSigV==='planet'?' on':'')+'" onclick="setHSigV(\'planet\')">ဂြိုဟ်အလိုက်</button><button class="stab'+(S.hSigV==='house'?' on':'')+'" onclick="setHSigV(\'house\')">ဘာဝအလိုက်</button></div>';
+  if(S.hSigV==='planet'){
+    h+='<table><tr><th>ဂြိုဟ်</th><th>Signifies Bhava</th></tr>';
+    PL.forEach(p=>{h+='<tr><td class="pn">'+SYM[p]+' '+p+'</td><td>'+(significators[p]||[]).map(v=>'<span class="badge">'+v+'</span>').join('')+'</td></tr>';});
+    h+='</table>';
+  }else{
+    h+='<table><tr><th>ဘာဝ</th><th>အဓိပ္ပာယ်</th><th>ဂြိုဟ်</th><th>ရှိနေ</th></tr>';
+    for(let v=1;v<=12;v++){h+='<tr><td class="pn">'+v+'</td><td style="font-size:10px;color:var(--muted)">'+BM[v]+'</td><td>'+hs[v].map(p=>'<span class="badge g">'+p+'</span>').join('')+'</td><td style="font-size:10px;color:var(--muted)">'+((houseOccupants[v]||[]).join(',')||'–')+'</td></tr>';}
+    h+='</table>';
+  }
+  document.getElementById('hResContent').innerHTML=h;
+}
+
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.cwrap')){
+    document.getElementById('nDrop').style.display='none';
+    document.getElementById('hDrop').style.display='none';
+  }
+});
+</script>
+</body>
+</html>
